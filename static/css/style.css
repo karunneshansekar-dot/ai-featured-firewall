@@ -1,0 +1,395 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0f172a;
+    color: #e2e8f0;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #334155;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+h1 {
+    color: #38bdf8;
+    font-size: 2.2rem;
+}
+
+.status-badges {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-online {
+    background-color: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+    border: 1px solid #10b981;
+}
+
+.badge-offline {
+    background-color: rgba(148, 163, 184, 0.2);
+    color: #cbd5e1;
+    border: 1px solid #64748b;
+}
+
+.badge-error {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #f87171;
+    border: 1px solid #ef4444;
+}
+
+.notification-bar {
+    padding: 10px 16px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-weight: 500;
+}
+
+.notification-ok {
+    background-color: rgba(16, 185, 129, 0.18);
+    border: 1px solid #10b981;
+    color: #6ee7b7;
+}
+
+.notification-error {
+    background-color: rgba(239, 68, 68, 0.18);
+    border: 1px solid #ef4444;
+    color: #fca5a5;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.controls button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#startBtn {
+    background-color: #10b981;
+    color: white;
+}
+
+#startBtn:hover:not(:disabled) {
+    background-color: #059669;
+}
+
+#stopBtn {
+    background-color: #ef4444;
+    color: white;
+}
+
+#stopBtn:hover:not(:disabled) {
+    background-color: #dc2626;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.stats-panel,
+.threats-panel,
+.attack-panel,
+.traffic-panel {
+    background-color: #1e293b;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.charts-panel {
+    grid-column: 1 / -1;
+    background-color: #1e293b;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.chart-container {
+    height: 300px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.stat-card {
+    background-color: #334155;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat-card h3 {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+.threats-list {
+    margin-top: 15px;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.threat-item {
+    background-color: #334155;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.threat-info {
+    flex: 1;
+}
+
+.threat-type {
+    font-weight: bold;
+}
+
+.threat-source,
+.threat-target,
+.threat-time {
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.threat-severity {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.severity-low {
+    background-color: #4ade80;
+    color: #14532d;
+}
+
+.severity-medium {
+    background-color: #facc15;
+    color: #713f12;
+}
+
+.severity-high {
+    background-color: #f97316;
+    color: #7c2d12;
+}
+
+.severity-critical {
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+.attack-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.attack-controls select,
+.attack-controls input {
+    padding: 10px;
+    border: 1px solid #334155;
+    border-radius: 5px;
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+.attack-controls button {
+    padding: 10px 20px;
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.attack-controls button:hover {
+    background-color: #dc2626;
+}
+
+.active-attacks-summary {
+    margin-top: 16px;
+}
+
+.sub-heading {
+    font-size: 0.95rem;
+    color: #f59e0b;
+    margin-bottom: 8px;
+}
+
+.attack-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background-color: #334155;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.btn-stop-sm {
+    padding: 5px 12px;
+    background-color: #64748b;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.btn-stop-sm:hover {
+    background-color: #ef4444;
+}
+
+.traffic-table-container {
+    margin-top: 15px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.traffic-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.traffic-table th,
+.traffic-table td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+}
+
+.traffic-table th {
+    background-color: #334155;
+    position: sticky;
+    top: 0;
+}
+
+.traffic-table tr:hover {
+    background-color: #334155;
+}
+
+.traffic-threat {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+.traffic-normal {
+    color: #10b981;
+}
+
+.attack-monitor-btn {
+    padding: 10px 20px;
+    background-color: #f59e0b;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.attack-monitor-btn:hover {
+    background-color: #d97706;
+}
+
+.status-normal {
+    color: #10b981;
+    font-weight: bold;
+}
+
+.status-degraded {
+    color: #f59e0b;
+    font-weight: bold;
+}
+
+.status-critical {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .attack-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

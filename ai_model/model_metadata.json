@@ -1,0 +1,18 @@
+{
+  "model_type": "RandomForestClassifier",
+  "sklearn_version": "1.8.0",
+  "accuracy": 1.0,
+  "num_samples": 15000,
+  "feature_columns": [
+    "packet_size",
+    "protocol_type",
+    "duration",
+    "source_bytes",
+    "destination_bytes",
+    "count",
+    "same_srv_rate",
+    "serror_rate"
+  ],
+  "trained_at": "2026-12-23T12:51:06",
+  "dataset_path": "network_traffic.csv"
+}
