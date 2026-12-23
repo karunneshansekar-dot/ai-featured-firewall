@@ -1,2 +1,3 @@
-# ai-featured-firewall
-visualized system of firewall system embed with ai detection and notification
+cd c:\Users\Lenovo\Downloads\ai-firewall-project\ai-firewall-project
+git pull origin main --allow-unrelated-histories
+git push -u origin main
